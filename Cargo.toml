@@ -1,0 +1,23 @@
+[package]
+name = "r92-mem-corruption"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Introduce an unused dependency to encourage parallel codegen, in theory, some other dependency might work
+# Bevy is used only because it reproduces the issue reliably
+# Pinned only to make the repro more stable
+bevy = "=0.17.3"
+
+[profile.release]
+# With codegen-units=1 the issue is not reproducible
+codegen-units = 256
+incremental = true
+lto = "off"
+opt-level = 2
+
+[profile.release-dsym]
+debug = true
+inherits = "release"
+split-debuginfo = "packed"
+strip = "none"
